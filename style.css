@@ -1,5 +1,180 @@
+/* =========================
+   RESET
+========================= */
 *{
-    margin: 0;
-    padding: 0;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
+body{
+    background:#000;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.container-head{
+    position:absolute;
+    top:30px;
+    left:50%;
+    transform:translateX(-50%);
+    width:80%;
+    height:80px;
+
+    display:flex;
+    align-items:center;
+
+    background:rgba(86, 86, 86, 0.95);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50px;
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,.08),
+        0 0 30px rgba(255,255,255,.05);
+
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateX(-50%) translateY(0);
+    }
+    50%{
+        transform:translateX(-50%) translateY(-6px);
+    }
+}
+
+.container-nav{
+    width:100%;
+}
+
+.container-uolist{
+    display:flex;
+    align-items:center;
+    list-style:none;
+    gap:40px;
+    padding:0 35px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+    margin-right:auto;
+}
+
+.logo img{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    transition:.5s;
+}
+
+.logo img:hover{
+    transform:rotate(360deg) scale(1.08);
+    filter:drop-shadow(0 0 15px white);
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.container-uolist li a{
+    position:relative;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:1px;
+    padding:10px 18px;
+    border-radius:30px;
+
+    transition:.4s ease;
+}
+
+/* Animated underline */
+
+.container-uolist li a::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:5px;
+
+    width:0%;
+    height:2px;
+
+    background:white;
+
+    transform:translateX(-50%);
+    transition:.45s ease;
+}
+
+/* Animated glowing circle */
+
+.container-uolist li a::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:30px;
+
+    background:white;
+    opacity:0;
+    transform:scale(.7);
+
+    transition:.45s;
+    z-index:-1;
+}
+
+.container-uolist li a:hover{
+    color:black;
+    transform:translateY(-4px);
+    box-shadow:
+        0 0 15px white,
+        0 0 35px rgba(255,255,255,.6),
+        0 0 55px rgba(255,255,255,.3);
+}
+
+.container-uolist li a:hover::before{
+    opacity:1;
+    transform:scale(1);
+}
+
+.container-uolist li a:hover::after{
+    width:70%;
+}
+
+/* =========================
+   NAVBAR GLOW
+========================= */
+
+.container-head::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.3),
+        transparent
+    );
+
+    animation:shine 5s linear infinite;
+    z-index:-1;
+}
+
+@keyframes shine{
+    0%{
+        transform:translateX(-100%);
+    }
+    100%{
+        transform:translateX(100%);
+    }
 }
