@@ -13,21 +13,36 @@
   </head>
   <body>
     <header class="container-head">
-      <nav class="container-nav">
-        <ul class="container-uolist">
-          <li class="logo">
-            <a href="index.html"
-              ><img src="botanical-capital-letter.png" alt="Ayzelle Store Logo"
-            /></a>
-          </li>
-          <li><a href="#">Blogs</a></li>
-          <li><a href="#">Contact Us </a></li>
-          <li><a href="#">About</a></li>
-          <li class="gmail">
-            <a href="ahmed.raza07008@gmail.com">ahmed.raza07008@gmail.com</a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+  <nav class="container-nav">
+
+    <a href="index.html" class="logo">
+      <img src="botanical-capital-letter.png" alt="Ayzelle Store Logo">
+    </a>
+
+    <div class="menu-icon" id="menu-icon">
+      &#9776;
+    </div>
+
+    <ul class="container-uolist" id="nav-links">
+      <li><a href="#">Blogs</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">About</a></li>
+      <li class="gmail">
+        <a href="mailto:ahmed.raza07008@gmail.com">
+          ahmed.raza07008@gmail.com
+        </a>
+      </li>
+    </ul>
+
+  </nav>
+</header>
+<script>
+const menu = document.getElementById("menu-icon");
+const nav = document.getElementById("nav-links");
+
+menu.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+</script>
   </body>
 </html>

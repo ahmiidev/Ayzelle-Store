@@ -1,43 +1,41 @@
-/* =========================
-   RESET
-========================= */
+/* RESET */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
 
-body{
-    background:#000;
-    font-family:Arial, Helvetica, sans-serif;
+html,body{
+    width:100%;
     overflow-x:hidden;
 }
 
-/* =========================
-   NAVBAR
-========================= */
+body{
+    background:#000;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+
 .container-head{
     position:absolute;
-    top:30px;
+    top:20px;
     left:50%;
     transform:translateX(-50%);
-    width:80%;
-    height:80px;
+    width:95%;
+    max-width:1200px;
+    padding:10px 25px;
 
-    display:flex;
-    align-items:center;
-
-    background:rgba(86, 86, 86, 0.95);
-    border:1px solid rgba(255,255,255,.15);
+    background:rgba(86,86,86,.95);
     border-radius:50px;
+    border:1px solid rgba(255,255,255,.15);
 
     backdrop-filter:blur(15px);
 
-    box-shadow:
-        0 0 10px rgba(255,255,255,.08),
-        0 0 30px rgba(255,255,255,.05);
-
     animation:float 4s ease-in-out infinite;
+
+    z-index:999;
 }
 
 @keyframes float{
@@ -50,131 +48,124 @@ body{
 }
 
 .container-nav{
-    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
+
+/* LOGO */
+
+.logo img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+}
+
+/* MENU */
 
 .container-uolist{
     display:flex;
     align-items:center;
+    gap:35px;
     list-style:none;
-    gap:40px;
-    padding:0 35px;
 }
 
-/* =========================
-   LOGO
-========================= */
+.container-uolist a{
+    color:#fff;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
 
-.logo{
-    margin-right:auto;
+.container-uolist a:hover{
+    color:#000;
+    background:#fff;
+    padding:10px 18px;
+    border-radius:30px;
+}
+
+/* MENU ICON */
+
+.menu-icon{
+    display:none;
+    color:#fff;
+    font-size:34px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.container-head{
+    width:94%;
+    border-radius:25px;
+    padding:15px 20px;
 }
 
 .logo img{
-    width:75px;
-    height:75px;
-    border-radius:50%;
-    transition:.5s;
+    width:55px;
+    height:55px;
 }
 
-.logo img:hover{
-    transform:rotate(360deg) scale(1.08);
-    filter:drop-shadow(0 0 15px white);
+.menu-icon{
+    display:block;
 }
 
-/* =========================
-   LINKS
-========================= */
+.container-uolist{
+    position:absolute;
+    top:100%;
+    left:0;
 
-.container-uolist li a{
-    position:relative;
-    color:white;
-    text-decoration:none;
+    width:100%;
+    background:#222;
+
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+
+    padding:20px 0;
+
+    display:none;
+
+    border-radius:0 0 25px 25px;
+}
+
+.container-uolist.active{
+    display:flex;
+}
+
+.gmail{
+    word-break:break-all;
+    text-align:center;
+    padding:0 20px;
+}
+
+.container-uolist a{
     font-size:18px;
-    font-weight:600;
-    letter-spacing:1px;
-    padding:10px 18px;
-    border-radius:30px;
-
-    transition:.4s ease;
 }
 
-/* Animated underline */
-
-.container-uolist li a::after{
-    content:"";
-    position:absolute;
-    left:50%;
-    bottom:5px;
-
-    width:0%;
-    height:2px;
-
-    background:white;
-
-    transform:translateX(-50%);
-    transition:.45s ease;
 }
 
-/* Animated glowing circle */
+/* TABLETS */
 
-.container-uolist li a::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    border-radius:30px;
+@media(min-width:769px) and (max-width:1024px){
 
-    background:white;
-    opacity:0;
-    transform:scale(.7);
-
-    transition:.45s;
-    z-index:-1;
+.container-head{
+    width:92%;
 }
 
-.container-uolist li a:hover{
-    color:black;
-    transform:translateY(-4px);
-    box-shadow:
-        0 0 15px white,
-        0 0 35px rgba(255,255,255,.6),
-        0 0 55px rgba(255,255,255,.3);
+.container-uolist{
+    gap:18px;
 }
 
-.container-uolist li a:hover::before{
-    opacity:1;
-    transform:scale(1);
+.container-uolist a{
+    font-size:15px;
 }
 
-.container-uolist li a:hover::after{
-    width:70%;
+.gmail{
+    display:none;
 }
 
-/* =========================
-   NAVBAR GLOW
-========================= */
-
-.container-head::before{
-    content:"";
-    position:absolute;
-    inset:-2px;
-    border-radius:50px;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.3),
-        transparent
-    );
-
-    animation:shine 5s linear infinite;
-    z-index:-1;
-}
-
-@keyframes shine{
-    0%{
-        transform:translateX(-100%);
-    }
-    100%{
-        transform:translateX(100%);
-    }
 }
